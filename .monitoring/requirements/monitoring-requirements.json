@@ -1,0 +1,89 @@
+{
+  "project_id": "07-bookmark-manager",
+  "project_name": "07-bookmark-manager",
+  "primary_language": "C#",
+  "languages": [
+    "csharp",
+    "python"
+  ],
+  "frameworks": [
+    "ASP.NET Core"
+  ],
+  "databases": [
+    "sqlite"
+  ],
+  "listen_port_hints": [
+    "8080",
+    "8000"
+  ],
+  "framework_default_port": 5000,
+  "metrics": {
+    "target": "host.docker.internal:8080",
+    "path": "/metrics",
+    "expected_contract": "prometheus_net"
+  },
+  "platform_requirements": [
+    {
+      "name": "Docker Engine + Compose v2",
+      "check": "docker compose version",
+      "why": "runs Prometheus, Grafana and database exporters"
+    },
+    {
+      "name": "Python 3.9+",
+      "check": "python --version",
+      "why": "runs monitoring_cli.py"
+    },
+    {
+      "name": "PyYAML",
+      "check": "pip install -r requirements.txt",
+      "why": "reads/writes compose + Prometheus YAML"
+    },
+    {
+      "name": "Free host ports 9090 (Prometheus) and 3000 (Grafana)",
+      "check": "docker compose ps",
+      "why": "the stack binds both to 127.0.0.1"
+    },
+    {
+      "name": "GRAFANA_ADMIN_PASSWORD in .env",
+      "check": "copy .env.example to .env",
+      "why": "otherwise the default placeholder password is used"
+    }
+  ],
+  "application_instrumentation": {
+    "injection": {
+      "mode": "automatic",
+      "how": "adds prometheus-net.AspNetCore and app.UseHttpMetrics(); app.MapMetrics() (top-level Program.cs only)."
+    },
+    "packages": [
+      {
+        "ecosystem": "nuget",
+        "package": "prometheus-net.AspNetCore",
+        "install": "dotnet add package prometheus-net.AspNetCore",
+        "required": true,
+        "reason": "HTTP metrics + /metrics endpoint"
+      }
+    ],
+    "multi_service_note": "Several languages were detected. One project registers ONE scrape target: run `monitoring_cli.py project apply <subfolder> --auto --inject` for every service folder."
+  },
+  "database_monitoring": {
+    "exporters": [],
+    "notes": [
+      "SQLite is an embedded file database: there is no server process to scrape. Track it through application metrics."
+    ],
+    "env_file": null
+  },
+  "prometheus": {
+    "file_sd_target_file": "prometheus/targets/07-bookmark-manager.json",
+    "rules_file": "prometheus/projects/rules/07-bookmark-manager.yml",
+    "scrape_job": "file-sd-native"
+  },
+  "grafana": {
+    "datasource": {
+      "uid": "prometheus",
+      "url": "http://prometheus:9090",
+      "provisioned_by": "grafana/provisioning/datasources/datasource.yml"
+    },
+    "dashboard_uid": "umb-07-bookmark-manager",
+    "dashboard_file": "grafana/provisioning/dashboards/07-bookmark-manager-umb.dashboard.json"
+  }
+}

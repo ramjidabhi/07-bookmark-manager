@@ -1,0 +1,18 @@
+[
+  {
+    "targets": [
+      "host.docker.internal:8006"
+    ],
+    "labels": {
+      "project_id": "06-markdown-notes",
+      "project_name": "06-markdown-notes",
+      "app": "06-markdown-notes",
+      "environment": "development",
+      "runtime": "python,ruby",
+      "database": "postgresql",
+      "managed_by": "universal-monitoring-builder",
+      "component": "application",
+      "__metrics_path__": "/metrics"
+    }
+  }
+]

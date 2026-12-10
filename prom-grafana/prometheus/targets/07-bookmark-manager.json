@@ -1,0 +1,18 @@
+[
+  {
+    "targets": [
+      "host.docker.internal:8080"
+    ],
+    "labels": {
+      "project_id": "07-bookmark-manager",
+      "project_name": "07-bookmark-manager",
+      "app": "07-bookmark-manager",
+      "environment": "development",
+      "runtime": "csharp,python",
+      "database": "sqlite",
+      "managed_by": "universal-monitoring-builder",
+      "component": "application",
+      "__metrics_path__": "/metrics"
+    }
+  }
+]

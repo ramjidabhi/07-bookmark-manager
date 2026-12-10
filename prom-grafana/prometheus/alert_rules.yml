@@ -1,0 +1,48 @@
+# Global Prometheus alert rules (Unified app_http_* contract).
+# Target identity labels (project_id, app, environment) are attached via File-SD.
+
+groups:
+  - name: application_alerts
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Service {{ or $labels.project_id $labels.app $labels.job }} is DOWN"
+          description: "Target {{ $labels.instance }} (job={{ $labels.job }}) has been unreachable for more than 1 minute."
+
+      - alert: HighHttpErrorRate
+        expr: >
+          (
+            sum by (project_id, app) (rate(app_http_requests_total{status_code=~"5.."}[2m]))
+            /
+            sum by (project_id, app) (rate(app_http_requests_total[2m]))
+          ) * 100 > 5
+          and
+          sum by (project_id, app) (rate(app_http_requests_total[2m])) > 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High 5xx error rate on {{ or $labels.project_id $labels.app }}"
+          description: "HTTP 5xx error rate is {{ $value | printf \"%.2f\" }}% (> 5%)."
+
+      - alert: HighLatencyP95
+        expr: histogram_quantile(0.95, sum by (le, project_id, app) (rate(app_http_request_duration_seconds_bucket[2m]))) > 1.0
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High P95 latency on {{ or $labels.project_id $labels.app }}"
+          description: "P95 response latency is {{ $value | printf \"%.3f\" }}s (> 1.0s)."
+
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes > 500000000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory consumption on {{ or $labels.project_id $labels.app }}"
+          description: "Process resident memory is {{ $value | humanize1024 }} (> 500MB)."

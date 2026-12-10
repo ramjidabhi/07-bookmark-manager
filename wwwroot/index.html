@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookmark Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen py-10 px-4 font-sans">
+  <div class="max-w-4xl mx-auto space-y-6">
+    <!-- Header -->
+    <div class="flex items-center justify-between bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+          <span>🔖</span> Bookmark Hub
+        </h1>
+        <p class="text-xs text-slate-400 mt-1">C# (.NET 8 Minimal API) + SQLite</p>
+      </div>
+      <span class="px-3 py-1 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-full text-xs font-semibold">
+        Port 8007
+      </span>
+    </div>
+
+    <!-- Create Bookmark Form -->
+    <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300 mb-4">Add New Bookmark</h2>
+      <form id="bmForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <input type="text" id="bmTitle" placeholder="Title (e.g. GitHub)" required
+          class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <input type="text" id="bmUrl" placeholder="URL (e.g. github.com)" required
+          class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <input type="text" id="bmCategory" placeholder="Category (Dev, News...)"
+          class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <button type="submit"
+          class="sm:col-span-3 bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm py-2.5 rounded-xl transition shadow-lg shadow-blue-600/20">
+          Save Bookmark
+        </button>
+      </form>
+    </div>
+
+    <!-- Bookmarks Grid -->
+    <div class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-300">Your Bookmarks</h2>
+        <input type="text" id="bmSearch" placeholder="Search title or category..." oninput="filterBookmarks()"
+          class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-2 focus:ring-blue-500 sm:w-64" />
+      </div>
+      <div id="bmGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let bookmarks = [];
+
+    async function loadBookmarks() {
+      try {
+        const res = await fetch('/api/bookmarks');
+        bookmarks = await res.json();
+        renderBookmarks(bookmarks);
+      } catch (err) {
+        console.error('Error fetching bookmarks:', err);
+      }
+    }
+
+    function renderBookmarks(items) {
+      const grid = document.getElementById('bmGrid');
+      grid.innerHTML = '';
+
+      if (!items || items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full p-8 text-center text-slate-500 bg-slate-900 border border-slate-800 rounded-2xl text-sm">No bookmarks saved yet.</div>`;
+        return;
+      }
+
+      items.forEach(b => {
+        let domain = '';
+        try {
+          domain = new URL(b.url).hostname;
+        } catch {
+          domain = b.url;
+        }
+
+        const card = document.createElement('div');
+        card.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col justify-between hover:border-slate-700 transition space-y-3';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono uppercase">
+                ${escapeHtml(b.category)}
+              </span>
+              <button onclick="deleteBookmark(${b.id})" class="text-slate-500 hover:text-rose-400 text-xs">Delete</button>
+            </div>
+            <h3 class="font-bold text-slate-100 text-sm truncate">${escapeHtml(b.title)}</h3>
+            <p class="text-xs text-slate-500 truncate mt-0.5 font-mono">${escapeHtml(domain)}</p>
+          </div>
+          <a href="${b.url}" target="_blank" rel="noopener noreferrer"
+            class="text-center block text-xs bg-slate-800 hover:bg-slate-700 text-blue-400 hover:text-blue-300 font-medium py-2 rounded-xl transition border border-slate-700">
+            Open Website ↗
+          </a>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterBookmarks() {
+      const q = document.getElementById('bmSearch').value.toLowerCase();
+      const filtered = bookmarks.filter(b => 
+        b.title.toLowerCase().includes(q) || b.category.toLowerCase().includes(q) || b.url.toLowerCase().includes(q)
+      );
+      renderBookmarks(filtered);
+    }
+
+    async function deleteBookmark(id) {
+      await fetch(`/api/bookmarks/${id}`, { method: 'DELETE' });
+      loadBookmarks();
+    }
+
+    document.getElementById('bmForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('bmTitle').value.trim();
+      const url = document.getElementById('bmUrl').value.trim();
+      const category = document.getElementById('bmCategory').value.trim();
+
+      if (!title || !url) return;
+
+      await fetch('/api/bookmarks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, url, category })
+      });
+
+      document.getElementById('bmTitle').value = '';
+      document.getElementById('bmUrl').value = '';
+      document.getElementById('bmCategory').value = '';
+      loadBookmarks();
+    });
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.innerText = text;
+      return div.innerHTML;
+    }
+
+    loadBookmarks();
+  </script>
+</body>
+</html>

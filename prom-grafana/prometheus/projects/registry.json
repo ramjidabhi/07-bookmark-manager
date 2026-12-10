@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "projects": {
+    "02-money-tracker": {
+      "project_id": "02-money-tracker",
+      "project_name": "02-money-tracker",
+      "project_path": "D:\\devops\\20projects\\02-money-tracker",
+      "runtime": [
+        "javascript",
+        "python"
+      ],
+      "frameworks": [
+        "Express"
+      ],
+      "databases": [
+        "mongodb"
+      ],
+      "deployment_type": "docker-compose",
+      "metrics_target": "host.docker.internal:8002",
+      "metrics_path": "/metrics",
+      "health_url": null,
+      "db_exporter_targets": {},
+      "monitoring_status": "READY",
+      "readiness_summary": {
+        "application_status": "Available",
+        "http_requests": "Available",
+        "p95_latency": "Available",
+        "process_resources": "Available"
+      },
+      "dashboard_uid": "umb-02-money-tracker",
+      "registration_owner": "project-builder",
+      "prometheus_registration_status": "registered",
+      "updated_at_utc": "2026-12-02T12:51:37.893268+00:00"
+    },
+    "03-url-shortener": {
+      "project_id": "03-url-shortener",
+      "project_name": "03-url-shortener",
+      "project_path": "D:\\devops\\20projects\\03-url-shortener",
+      "runtime": [
+        "go",
+        "python"
+      ],
+      "frameworks": [
+        "Flask",
+        "Gin"
+      ],
+      "databases": [
+        "redis"
+      ],
+      "deployment_type": "docker-compose",
+      "metrics_target": "host.docker.internal:5002",
+      "metrics_path": "/metrics",
+      "health_url": null,
+      "db_exporter_targets": {},
+      "monitoring_status": "READY",
+      "readiness_summary": {
+        "application_status": "Available",
+        "http_requests": "Available",
+        "p95_latency": "Available",
+        "process_resources": "Available"
+      },
+      "dashboard_uid": "umb-03-url-shortener",
+      "registration_owner": "project-builder",
+      "prometheus_registration_status": "registered",
+      "updated_at_utc": "2026-12-05T11:08:50.537288+00:00"
+    },
+    "05-quick-poll": {
+      "project_id": "05-quick-poll",
+      "project_name": "05-quick-poll",
+      "project_path": "D:\\devops\\20projects\\05-quick-poll",
+      "runtime": [
+        "php",
+        "python"
+      ],
+      "frameworks": [
+        "unknown"
+      ],
+      "databases": [
+        "mariadb",
+        "mysql"
+      ],
+      "deployment_type": "docker-compose",
+      "metrics_target": "host.docker.internal:80",
+      "metrics_path": "/metrics",
+      "health_url": null,
+      "db_exporter_targets": {
+        "mysql": "umb-05-quick-poll-mysqld-exporter:9104"
+      },
+      "monitoring_status": "PENDING",
+      "readiness_summary": {
+        "application_status": "Target unreachable",
+        "http_requests": "Target unreachable",
+        "p95_latency": "Target unreachable",
+        "process_resources": "Target unreachable"
+      },
+      "dashboard_uid": "umb-05-quick-poll",
+      "registration_owner": "project-builder",
+      "prometheus_registration_status": "registered",
+      "updated_at_utc": "2026-12-07T12:26:34.362098+00:00"
+    },
+    "06-markdown-notes": {
+      "project_id": "06-markdown-notes",
+      "project_name": "06-markdown-notes",
+      "project_path": "D:\\devops\\20projects\\06-markdown-notes",
+      "runtime": [
+        "python",
+        "ruby"
+      ],
+      "frameworks": [
+        "unknown"
+      ],
+      "databases": [
+        "postgresql"
+      ],
+      "deployment_type": "docker-compose",
+      "metrics_target": "host.docker.internal:8006",
+      "metrics_path": "/metrics",
+      "health_url": null,
+      "db_exporter_targets": {
+        "postgresql": "umb-06-markdown-notes-postgres-exporter:9187"
+      },
+      "monitoring_status": "PENDING",
+      "readiness_summary": {
+        "application_status": "Target unreachable",
+        "http_requests": "Target unreachable",
+        "p95_latency": "Target unreachable",
+        "process_resources": "Target unreachable"
+      },
+      "dashboard_uid": "umb-06-markdown-notes",
+      "registration_owner": "project-builder",
+      "prometheus_registration_status": "registered",
+      "updated_at_utc": "2026-12-08T12:26:08.648871+00:00"
+    },
+    "07-bookmark-manager": {
+      "project_id": "07-bookmark-manager",
+      "project_name": "07-bookmark-manager",
+      "project_path": "D:\\devops\\20projects\\07-bookmark-manager",
+      "runtime": [
+        "csharp",
+        "python"
+      ],
+      "frameworks": [
+        "ASP.NET Core"
+      ],
+      "databases": [
+        "sqlite"
+      ],
+      "deployment_type": "docker-compose",
+      "metrics_target": "host.docker.internal:8080",
+      "metrics_path": "/metrics",
+      "health_url": null,
+      "db_exporter_targets": {},
+      "monitoring_status": "PARTIAL",
+      "readiness_summary": {
+        "application_status": "Target unreachable",
+        "http_requests": "Available",
+        "p95_latency": "Available",
+        "process_resources": "Available"
+      },
+      "dashboard_uid": "umb-07-bookmark-manager",
+      "registration_owner": "project-builder",
+      "prometheus_registration_status": "registered",
+      "updated_at_utc": "2026-12-10T12:11:12.757830+00:00"
+    }
+  }
+}

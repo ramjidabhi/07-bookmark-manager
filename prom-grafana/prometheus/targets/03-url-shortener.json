@@ -1,0 +1,18 @@
+[
+  {
+    "targets": [
+      "host.docker.internal:5002"
+    ],
+    "labels": {
+      "project_id": "03-url-shortener",
+      "project_name": "03-url-shortener",
+      "app": "03-url-shortener",
+      "environment": "development",
+      "runtime": "go,python",
+      "database": "redis",
+      "managed_by": "universal-monitoring-builder",
+      "component": "application",
+      "__metrics_path__": "/metrics"
+    }
+  }
+]

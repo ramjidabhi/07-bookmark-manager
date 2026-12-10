@@ -1,0 +1,120 @@
+{
+  "generator": "Universal Monitoring Builder",
+  "generator_version": "4.2.0",
+  "generated_at_utc": "2026-12-10T12:11:11.642043+00:00",
+  "project": {
+    "project_name": "07-bookmark-manager",
+    "project_id": "07-bookmark-manager",
+    "project_path": "D:\\devops\\20projects\\07-bookmark-manager",
+    "languages": [
+      "csharp",
+      "python"
+    ],
+    "frameworks": [
+      "ASP.NET Core"
+    ],
+    "databases": [
+      "sqlite"
+    ],
+    "deployment": {
+      "dockerfile": true,
+      "docker_compose": true,
+      "compose_files": [
+        "docker-compose.yml"
+      ],
+      "docker_services": [
+        "web"
+      ],
+      "kubernetes_manifests": false,
+      "helm_chart": false
+    },
+    "instrumentation": "not-detected",
+    "port_hints": [
+      "8080",
+      "8000"
+    ],
+    "port_sources": [
+      {
+        "port": "8080",
+        "source": "Dockerfile",
+        "signal": "config_port"
+      },
+      {
+        "port": "8080",
+        "source": "Dockerfile",
+        "signal": "dockerfile_expose"
+      },
+      {
+        "port": "8080",
+        "source": "docker-compose.yml",
+        "signal": "config_port"
+      },
+      {
+        "port": "8080",
+        "source": "docker-compose.yml",
+        "signal": "compose_port_mapping"
+      },
+      {
+        "port": "8080",
+        "source": "universal_docker.py",
+        "signal": "source_listen"
+      },
+      {
+        "port": "8000",
+        "source": "universal_docker.py",
+        "signal": "source_listen"
+      }
+    ],
+    "port_confidence": "MEDIUM",
+    "framework_default_port": 5000,
+    "confidence": "HIGH",
+    "confidence_score": 90,
+    "override_file_used": false,
+    "override": {},
+    "evidence": [
+      "BookmarkManager.csproj",
+      "Dockerfile",
+      "docker-compose.yml"
+    ],
+    "evidence_details": [
+      {
+        "category": "language",
+        "value": "csharp",
+        "source": "BookmarkManager.csproj",
+        "signal": "BookmarkManager.csproj"
+      },
+      {
+        "category": "framework",
+        "value": "ASP.NET Core",
+        "source": "manifest",
+        "signal": "Microsoft.NET.Sdk.Web"
+      },
+      {
+        "category": "database",
+        "value": "sqlite",
+        "source": "manifest",
+        "signal": "dependency_or_compose"
+      }
+    ],
+    "scan_limits": {
+      "max_files": 10000,
+      "max_file_size_bytes": 524288,
+      "secrets_files_skipped": true
+    }
+  },
+  "monitoring": {
+    "environment": "development",
+    "metrics_target": "host.docker.internal:8080",
+    "metrics_path": "/metrics",
+    "detected_contract": "prometheus_net",
+    "monitoring_status": "PARTIAL",
+    "prometheus_file_sd_job": "file-sd-native",
+    "grafana_provisioned_dashboard": "D:\\devops\\20projects\\07-bookmark-manager\\prom-grafana\\grafana\\provisioning\\dashboards\\07-bookmark-manager-umb.dashboard.json",
+    "dashboard_uid": "umb-07-bookmark-manager"
+  },
+  "safety": {
+    "application_source_modified": true,
+    "env_files_read": false,
+    "secrets_written": false
+  }
+}

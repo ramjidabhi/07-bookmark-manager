@@ -1,0 +1,17 @@
+[
+  {
+    "targets": [
+      "umb-05-quick-poll-mysqld-exporter:9104"
+    ],
+    "labels": {
+      "project_id": "05-quick-poll",
+      "project_name": "05-quick-poll",
+      "app": "05-quick-poll",
+      "environment": "development",
+      "component": "database",
+      "database": "mysql",
+      "managed_by": "universal-monitoring-builder",
+      "__metrics_path__": "/metrics"
+    }
+  }
+]

@@ -1,0 +1,31 @@
+# Universal Auto-Monitoring Platform — Prometheus Configuration (Prometheus + Grafana Core)
+# Application targets are managed strictly via File-SD (targets/*.json).
+
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+rule_files:
+  - alert_rules.yml
+  - projects/rules/*.yml
+
+# Native OpenTelemetry OTLP ingestion (requires --web.enable-otlp-receiver)
+otlp:
+  promote_resource_attributes:
+    - service.name
+    - service.namespace
+    - service.version
+    - deployment.environment
+    - deployment.environment.name
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets:
+          - localhost:9090
+
+  - job_name: file-sd-native
+    file_sd_configs:
+      - files:
+          - /etc/prometheus/targets/*.json
+        refresh_interval: 5s

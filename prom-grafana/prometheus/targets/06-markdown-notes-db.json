@@ -1,0 +1,17 @@
+[
+  {
+    "targets": [
+      "umb-06-markdown-notes-postgres-exporter:9187"
+    ],
+    "labels": {
+      "project_id": "06-markdown-notes",
+      "project_name": "06-markdown-notes",
+      "app": "06-markdown-notes",
+      "environment": "development",
+      "component": "database",
+      "database": "postgresql",
+      "managed_by": "universal-monitoring-builder",
+      "__metrics_path__": "/metrics"
+    }
+  }
+]

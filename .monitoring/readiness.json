@@ -1,0 +1,66 @@
+{
+  "project_id": "07-bookmark-manager",
+  "overall_status": "PARTIAL",
+  "detected_contract": "prometheus_net",
+  "metrics_endpoint": {
+    "reachable": true,
+    "valid": true,
+    "url": "http://127.0.0.1:8080/metrics",
+    "status_code": 200,
+    "content_type": "text/plain; version=0.0.4; charset=utf-8",
+    "error": null,
+    "sample_count": 30,
+    "metric_names": [
+      "dotnet_collection_count_total",
+      "dotnet_total_memory_bytes",
+      "microsoft_aspnetcore_hosting_http_server_active_requests",
+      "microsoft_aspnetcore_routing_aspnetcore_routing_match_attempts",
+      "microsoft_aspnetcore_server_kestrel_kestrel_active_connections",
+      "microsoft_aspnetcore_server_kestrel_kestrel_queued_connections",
+      "process_cpu_seconds_total",
+      "process_num_threads",
+      "process_open_handles",
+      "process_private_memory_bytes",
+      "process_start_time_seconds",
+      "process_virtual_memory_bytes",
+      "process_working_set_bytes",
+      "prometheus_net_eventcounteradapter_sources_connected_total",
+      "prometheus_net_exemplars_recorded_total",
+      "prometheus_net_meteradapter_instruments_connected",
+      "prometheus_net_metric_families",
+      "prometheus_net_metric_instances",
+      "prometheus_net_metric_timeseries"
+    ],
+    "contract": "prometheus_net",
+    "has_process_metrics": true
+  },
+  "prometheus_targets": {
+    "reachable": false,
+    "total": 0,
+    "up": 0
+  },
+  "grafana": {
+    "healthy": false,
+    "version": null,
+    "dashboard_status": "unchecked",
+    "error": "Remote end closed connection without response"
+  },
+  "panels": {
+    "application_status": {
+      "state": "Target unreachable",
+      "reason": "Endpoint is valid locally, but Prometheus is unreachable so scraping is unverified (is `docker compose up -d` running?)."
+    },
+    "http_requests": {
+      "state": "Available",
+      "reason": "Detected 'prometheus_net' HTTP contract (present on /metrics)."
+    },
+    "p95_latency": {
+      "state": "Available",
+      "reason": "Detected 'prometheus_net' latency histogram."
+    },
+    "process_resources": {
+      "state": "Available",
+      "reason": "process_* metrics active on /metrics."
+    }
+  }
+}
